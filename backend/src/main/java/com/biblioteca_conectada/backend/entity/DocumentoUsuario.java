@@ -10,13 +10,13 @@ public class DocumentoUsuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id_documento;
 
-    @Column(nullable = false)
+    @Column(name = "id_usuario", nullable = false)
     private Long id_usuario;
 
-    @Column(length = 255)
+    @Column(name = "nome_arquivo", nullable = false, length = 255)
     private String nome_arquivo;
 
-    @Column(length = 500)
+    @Column(name = "caminho_arquivo", nullable = false, length = 500)
     private String caminho_arquivo;
 
     public Long getId_documento() {

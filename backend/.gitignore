@@ -1,35 +1,58 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# ==============================
+# IDEs e editores
+# ==============================
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
+.vscode/
+.idea/
 *.iws
 *.iml
 *.ipr
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+.apt_generated
 
-### NetBeans ###
+# ==============================
+# Java / Maven / Spring Boot
+# ==============================
+
+**/target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# Node.js / React / Vite
+# ==============================
+
+**/node_modules/
+**/dist/
+
+# ==============================
+# Arquivos de ambiente e segredos
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# Configuração local com credenciais do banco
+**/src/main/resources/application-local.properties
+
+# ==============================
+# Arquivos de build
+# ==============================
+
+build/
+**/build/
+
+# ==============================
+# NetBeans
+# ==============================
+
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-src/main/resources/application-local.properties

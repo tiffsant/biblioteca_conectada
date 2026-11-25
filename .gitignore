@@ -6,3 +6,8 @@
 .env
 .env.*
 !.env.example
+/sword* -- .q
+
+# Arquivos locais e documentos enviados
+/backend/uploads/
+/backend/src/main/resources/application-local.properties

@@ -33,6 +33,9 @@ public class Movimentacao {
 
     private LocalTime hora_saida;
 
+    @Column(name = "devolucao_atrasada", nullable = false)
+    private boolean devolucao_atrasada = false;
+
     public Long getId_movimentacao() {
         return id_movimentacao;
     }
@@ -103,5 +106,13 @@ public class Movimentacao {
 
     public void setHora_saida(LocalTime hora_saida) {
         this.hora_saida = hora_saida;
+    }
+
+    public boolean isDevolucao_atrasada() {
+        return devolucao_atrasada;
+    }
+
+    public void setDevolucao_atrasada(boolean devolucao_atrasada) {
+        this.devolucao_atrasada = devolucao_atrasada;
     }
 }

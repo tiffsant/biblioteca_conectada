@@ -100,6 +100,6 @@ public class Usuario {
         return comprovante_matricula_conferido;
     }
     public void setComprovante_matricula_conferido(Boolean comprovante_matricula_conferido) {
-        this. comprovante_matricula_conferido = comprovante_matricula_conferido;
+        this.comprovante_matricula_conferido = comprovante_matricula_conferido;
     }
 }

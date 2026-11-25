@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  /* Identidade visual */
+  --cor-vinho: #7E2429;
+  --cor-vinho-escuro: #651C21;
+  --cor-vinho-claro: #F5E9E8;
+
+  --cor-creme: #EFE1CE;
+  --cor-fundo: #FFFCF8;
+  --cor-branco: #FFFFFF;
+
+  /* Textos */
+  --cor-texto: #4B4B4B;
+  --cor-texto-secundario: #625D59;
+  --cor-texto-suave: #6B6662;
+
+  /* Bordas */
+  --cor-borda: #D8CFCE;
+  --cor-divisoria: #EFE1CE;
+
+  /* Mensagens */
+  --cor-sucesso: #23633B;
+  --cor-sucesso-fundo: #EAF4EC;
+
+  --cor-erro: #A1262E;
+  --cor-erro-fundo: #FCEBEC;
+
+  --cor-aviso: #795414;
+  --cor-aviso-fundo: #FFF4DC;
+
+  /* Tipografia */
+  --fonte-titulo: 'Poppins', 'Segoe UI', sans-serif;
+  --fonte-texto: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --fonte-codigo: 'JetBrains Mono', Consolas, monospace;
+
+  --texto-pequeno: 0.875rem;
+  --texto-padrao: 1rem;
+  --texto-grande: 1.125rem;
+  --altura-linha: 1.5;
+
+  /* Componentes */
+  --altura-campo: 50px;
+  --borda-raio: 6px;
+  --borda-raio-card: 10px;
+  --sombra-card: 0 2px 8px rgba(50, 30, 30, 0.06);
+}
