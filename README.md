@@ -4,9 +4,9 @@
 
 *Projeto acadêmico — Análise e Desenvolvimento de Sistemas | ULBRA.*
 
-A Biblioteca Conectada é um sistema web desenvolvido para auxiliar na identificação dos usuários da biblioteca universitária e no controle dos empréstimos e das devoluções das chaves dos armários utilizados para guardar seus pertences.
+A Biblioteca Conectada é um sistema web desenvolvido para auxiliar na identificação dos usuários de uma biblioteca universitária e no controle dos empréstimos e das devoluções das chaves dos armários utilizados para guardar seus pertences.
 
-A aplicação reúne o cadastro de alunos, professores, funcionários e visitantes, a emissão de carteirinhas digitais, o gerenciamento das chaves e o registro das movimentações realizadas pela equipe da biblioteca.
+A aplicação permite cadastrar alunos, professores, funcionários e visitantes, emitir carteirinhas digitais, gerenciar as chaves dos armários e acompanhar as movimentações realizadas pelos operadores. Seu objetivo é organizar os registros e facilitar o trabalho diário da equipe da biblioteca.
 
 ---
 
@@ -14,12 +14,11 @@ A aplicação reúne o cadastro de alunos, professores, funcionários e visitant
 
 A aplicação está publicada na internet e pode ser acessada por meio de um navegador, sem necessidade de instalação no computador do usuário.
 
-| Recurso | Endereço |
+| Recurso | Acesso |
 |---|---|
-| 💻 Sistema Biblioteca Conectada | [https://biblioteca-conectada.vercel.app](https://biblioteca-conectada.vercel.app) |
-| 📝 Cadastro público | [https://biblioteca-conectada.vercel.app/cadastro](https://biblioteca-conectada.vercel.app/cadastro) |
-| ⚙️ API do backend | [https://bibliotecaconectada-production.up.railway.app](https://bibliotecaconectada-production.up.railway.app) |
-| 📦 Repositório GitHub | [https://github.com/tiffsant/biblioteca_conectada](https://github.com/tiffsant/biblioteca_conectada) |
+| 💻 Sistema Biblioteca Conectada | [Acessar](https://biblioteca-conectada.vercel.app/) |
+| 📝 Cadastro público | [Acessar](https://biblioteca-conectada.vercel.app/cadastro) |
+| 📦 Repositório GitHub | [Acessar](https://github.com/tiffsant/biblioteca_conectada) |
 
 ### Hospedagem
 
@@ -27,9 +26,9 @@ A aplicação está publicada na internet e pode ser acessada por meio de um nav
 - **Railway:** hospedagem do backend desenvolvido com Java e Spring Boot.
 - **Railway MySQL:** banco de dados utilizado para armazenar os cadastros, as chaves, os operadores e as movimentações.
 
-O endereço da API é destinado à comunicação entre o frontend e o backend. Para utilizar o sistema, acesse o endereço principal da aplicação.
+O backend disponibiliza uma API REST consumida pelo frontend. O endereço da API é utilizado na comunicação interna da aplicação e não constitui um acesso separado destinado ao usuário final.
 
-**Cadastro público:** o formulário está previsto para acesso pela rota `/cadastro`, sem necessidade de autenticação de operador. A configuração de redirecionamento das rotas internas da aplicação SPA deve permanecer no arquivo `frontend/vercel.json`. O acesso direto a essa rota deverá ser confirmado após a publicação dessa configuração na Vercel.
+**Cadastro público:** o formulário está disponível na rota `/cadastro`, sem necessidade de autenticação de operador. O acesso direto à rota foi testado com sucesso no ambiente publicado.
 
 ---
 
@@ -52,7 +51,7 @@ O endereço da API é destinado à comunicação entre o frontend e o backend. P
 | RF13 | Consulta e atualização dos usuários cadastrados. |
 | RF14 | Validação para evitar cadastros duplicados por CPF/CGU. |
 
-A tabela apresenta as funcionalidades previstas no projeto. A implementação de cada requisito deve ser considerada em conjunto com os testes realizados, pois a existência de uma tela ou de uma rota não significa, por si só, que todos os fluxos estejam validados em produção.
+Os requisitos representam as funcionalidades previstas e desenvolvidas no projeto. A validação de cada fluxo deve considerar também os testes realizados no ambiente publicado.
 
 ---
 
@@ -127,7 +126,7 @@ As versões abaixo correspondem às dependências declaradas nos arquivos de con
 | Vite | 8.3.6 |
 | Bootstrap | 5.3.9 |
 | Lucide React | 1.76.0 |
-| MySQL | 8.0.42 no ambiente de exportação; 8.4.13 no ambiente de produção |
+| MySQL | 8.0.42 no ambiente de desenvolvimento; 8.4.13 no ambiente de produção |
 | ZXing | 3.5.4 |
 | SpringDoc OpenAPI | 3.0.3 |
 | Maven Wrapper | 3.3.4 |
@@ -158,15 +157,20 @@ O banco possui cinco tabelas principais:
 | `MOVIMENTACAO` | Registra os empréstimos, as devoluções e os responsáveis pelas operações. |
 | `DOCUMENTO_USUARIO` | Armazena as referências aos documentos enviados nos cadastros, quando aplicável, especialmente os comprovantes dos alunos. |
 
-A tabela de movimentações mantém o registro original do empréstimo e suas informações de devolução. Dessa forma, é possível consultar o histórico e identificar os responsáveis por cada operação.
+A tabela `MOVIMENTACAO` mantém os dados do empréstimo e as informações da devolução, permitindo consultar o histórico e identificar os responsáveis pelas operações.
 
 ### Scripts SQL
 
-O arquivo `database/schema.sql` contém a estrutura das tabelas utilizadas pelo sistema.
+O repositório contém os seguintes arquivos:
 
-**Importante:** esse script contém comandos `DROP TABLE IF EXISTS`. Portanto, deve ser executado somente em um banco de dados vazio ou descartável. Não execute novamente esse arquivo no banco de produção, pois ele pode apagar tabelas e registros existentes.
+- **`database/schema.sql`:** script de criação da estrutura das cinco tabelas do banco de dados (`chave`, `documento_usuario`, `movimentacao`, `operador` e `usuario`).
+- **`database/ALTERAR_TABELA_MOVIMENTACAO_ATRASO.sql`:** script complementar para atualização de estruturas antigas relacionadas às movimentações.
 
-O arquivo `database/ALTERAR_TABELA_MOVIMENTACAO_ATRASO.sql` é complementar e destinado à atualização de estruturas antigas, quando necessário. Não deve ser executado indiscriminadamente em bancos que já possuem a estrutura atualizada.
+O arquivo `schema.sql` contém a estrutura do banco, mas não inclui uma carga de dados iniciais de demonstração.
+
+> **Atenção:** o `schema.sql` possui comandos `DROP TABLE IF EXISTS`. Ele deve ser executado somente em um banco vazio ou descartável. Não execute esse arquivo novamente em um banco que contenha dados que precisam ser preservados, pois as tabelas existentes poderão ser removidas.
+
+O script complementar de alteração também deve ser utilizado somente quando houver necessidade de atualizar uma estrutura antiga, após verificar a situação do banco.
 
 ---
 
@@ -174,11 +178,11 @@ O arquivo `database/ALTERAR_TABELA_MOVIMENTACAO_ATRASO.sql` é complementar e de
 
 ### 8.1. Pré-requisitos
 
-- Git instalado.
-- Node.js e npm em versões compatíveis com o Vite utilizado.
-- JDK 17.
-- MySQL instalado e em execução.
-- MySQL Workbench (opcional).
+- Git instalado;
+- Node.js e npm em versões compatíveis com o Vite utilizado;
+- JDK 17;
+- MySQL 8 ou compatível;
+- MySQL Workbench (opcional);
 - Navegador atualizado.
 
 O backend possui Maven Wrapper, portanto não é necessário instalar o Maven separadamente.
@@ -188,26 +192,41 @@ O backend possui Maven Wrapper, portanto não é necessário instalar o Maven se
 Abra um terminal e execute:
 
 ```bash
-git clone https://github.com/tiffsant/biblioteca_conectada.git
+git clone --branch master https://github.com/tiffsant/biblioteca_conectada.git
 cd biblioteca_conectada
 ```
 
-### 8.3. Preparar o banco de dados
+O código-fonte completo está organizado na branch `master` do repositório.
 
-1. Inicie o MySQL local.
+### 8.3. Criar e preparar o banco de dados
+
+1. Inicie o servidor MySQL local.
 2. Crie um banco de dados chamado `biblioteca_conectada`.
-3. Execute o arquivo `database/schema.sql` em um banco vazio.
-4. Caso esteja utilizando uma estrutura antiga, confira se existe necessidade de executar o script complementar de atualização.
+3. Abra o MySQL Workbench e selecione o banco criado.
+4. Abra o arquivo `database/schema.sql` e execute o script para criar as tabelas.
+5. Caso esteja utilizando uma estrutura antiga, verifique se há necessidade de executar o script complementar de atualização.
 
-Não importe o script de criação sobre um banco que já contenha dados que devam ser preservados.
+Para criar o banco pelo MySQL Workbench, também é possível executar:
+
+```sql
+CREATE DATABASE biblioteca_conectada
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+**Importante:** execute o `schema.sql` somente no banco vazio criado para a instalação local. Não utilize esse procedimento sobre o banco de produção ou sobre um banco que contenha dados que devam ser preservados, pois o script contém comandos `DROP TABLE IF EXISTS`.
 
 ### 8.4. Configurar o backend
 
+Na pasta:
+
+`backend/src/main/resources/`
+
 Crie o arquivo local:
 
-`backend/src/main/resources/application-local.properties`
+`application-local.properties`
 
-Configure a conexão com o MySQL local:
+Configure a conexão com o MySQL:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/biblioteca_conectada
@@ -215,15 +234,17 @@ spring.datasource.username=SEU_USUARIO
 spring.datasource.password=SUA_SENHA
 ```
 
-Substitua os valores pelas credenciais do MySQL instalado no computador.
+Substitua `SEU_USUARIO` e `SUA_SENHA` pelas credenciais do MySQL instalado no computador.
 
-Esse arquivo contém informações locais e não deve ser enviado ao GitHub.
+O projeto utiliza o perfil `local` por padrão quando nenhum outro perfil é definido. O arquivo `application-local.properties` permite configurar as informações específicas desse ambiente.
+
+**Atenção:** esse arquivo contém configurações locais e não deve ser enviado ao GitHub.
 
 ### 8.5. Iniciar o backend
 
 Abra um terminal na pasta `backend`.
 
-**Windows (PowerShell):**
+**Windows — PowerShell:**
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -239,20 +260,30 @@ O backend será iniciado localmente no endereço:
 
 `http://localhost:8080`
 
+Mantenha esse terminal aberto durante a utilização do sistema.
+
 ### 8.6. Configurar e iniciar o frontend
 
 Abra outro terminal na pasta `frontend`.
+
+O repositório disponibiliza o arquivo `frontend/.env.example`, que pode ser utilizado como modelo de configuração.
+
+No PowerShell, copie o arquivo de exemplo:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Confira se o arquivo `.env.local` contém o endereço do backend local:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
 
 Instale as dependências:
 
 ```bash
 npm install
-```
-
-Crie o arquivo local `frontend/.env.local` com o endereço do backend:
-
-```env
-VITE_API_URL=http://localhost:8080
 ```
 
 Inicie o frontend:
@@ -269,59 +300,70 @@ Mantenha os terminais do backend e do frontend em execução durante a utilizaç
 
 ### 8.7. Comandos de verificação
 
+Na pasta `frontend`, execute:
+
+```bash
+npm run lint
+```
+
 Para gerar a versão de produção do frontend:
 
 ```bash
 npm run build
 ```
 
-Para executar os testes do backend no Windows:
+Na pasta `backend`, execute os testes automatizados:
+
+**Windows — PowerShell:**
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
+Esses comandos permitem verificar a análise estática configurada no frontend, gerar a compilação de produção e executar os testes automatizados do backend.
+
 ---
 
 ## ☁️ 9. Configuração do ambiente publicado
 
-A publicação utiliza a separação entre frontend e backend.
+A publicação do sistema utiliza serviços separados para o frontend, o backend e o banco de dados.
 
 ### Frontend — Vercel
 
 - **Repositório:** `tiffsant/biblioteca_conectada`
-- **Branch:** `master`
+- **Branch de publicação:** `master`
 - **Diretório raiz:** `frontend`
 - **Comando de build:** `npm run build`
 - **Diretório de saída:** `dist`
-- **Variável de ambiente:** `VITE_API_URL`, apontando para o endereço público do backend.
+- **Variável de ambiente:** `VITE_API_URL`, configurada para apontar para o backend publicado.
 
-A configuração de redirecionamento das rotas da aplicação SPA deve permanecer no arquivo `frontend/vercel.json`, para permitir o acesso direto a endereços como `/cadastro`.
+O arquivo `frontend/vercel.json` contém a configuração de redirecionamento necessária para permitir o acesso direto às rotas internas da aplicação, como `/cadastro`.
+
+**Endereços de acesso:**
+
+- **Sistema:** https://biblioteca-conectada.vercel.app/
+- **Cadastro público:** https://biblioteca-conectada.vercel.app/cadastro
 
 ### Backend e banco de dados — Railway
 
-- **Diretório raiz do serviço backend:** `backend`
+- **Projeto:** `vigilant-alignment`
+- **Serviço:** `biblioteca_conectada`
+- **Diretório raiz do serviço:** `backend`
 - **Perfil Spring ativo:** `prod`
-- **Banco de dados:** MySQL do próprio projeto Railway.
-- **Variáveis de ambiente utilizadas na conexão:** `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`.
-- **Comunicação com o frontend:** `CORS_ALLOWED_ORIGINS`.
+- **Banco de dados:** MySQL do projeto Railway.
+- **Variáveis de ambiente de conexão:** `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`.
+- **Configuração de acesso do frontend:** `CORS_ALLOWED_ORIGINS`.
 - **Diretório de documentos:** `DOCUMENTOS_DIR`.
 
-O backend está configurado para utilizar o diretório `/app/uploads/documentos` para os documentos enviados pelo cadastro. Um volume persistente de 500 MB foi anexado ao serviço, e a variável `DOCUMENTOS_DIR` foi configurada com esse caminho.
+O backend utiliza o diretório `/app/uploads/documentos` para armazenar os documentos enviados pelos formulários. No ambiente publicado, esse diretório está associado a um volume persistente para manter os arquivos armazenados.
 
-As senhas e demais valores privados de configuração são mantidos nas variáveis do ambiente de hospedagem e não devem ser publicados no repositório.
-
-### Dados disponíveis no ambiente de produção
-
-Na implantação inicial, foram criadas as cinco tabelas do banco e preservados os quatro registros de operadores existentes.
-
-Não foram importados cadastros de usuários, chaves ou movimentações de demonstração.
-
-Para testar o fluxo completo, é necessário realizar um cadastro pelo formulário público e cadastrar as chaves pela área autenticada antes de registrar empréstimos e devoluções.
+As credenciais do banco de dados e os demais valores privados de configuração são mantidos nas variáveis de ambiente da hospedagem e não devem ser publicados no repositório.
 
 ---
 
 ## 📁 10. Estrutura do projeto
+
+A estrutura principal do repositório está organizada da seguinte forma:
 
 ```text
 biblioteca_conectada/
@@ -336,22 +378,24 @@ biblioteca_conectada/
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
+│   ├── .env.example
 │   ├── index.html
 │   ├── package.json
 │   └── vercel.json
 │
 ├── backend/
 │   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       │   └── com/biblioteca_conectada/backend/
-│   │       │       ├── config/
-│   │       │       ├── controller/
-│   │       │       ├── dto/
-│   │       │       ├── entity/
-│   │       │       ├── repository/
-│   │       │       └── service/
-│   │       └── resources/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/biblioteca_conectada/backend/
+│   │   │   │       ├── config/
+│   │   │   │       ├── controller/
+│   │   │   │       ├── dto/
+│   │   │   │       ├── entity/
+│   │   │   │       ├── repository/
+│   │   │   │       └── service/
+│   │   │   └── resources/
+│   │   └── test/
 │   ├── mvnw
 │   ├── mvnw.cmd
 │   └── pom.xml
@@ -364,32 +408,41 @@ biblioteca_conectada/
 └── README.md
 ```
 
+Arquivos locais de configuração, como `application-local.properties` e `.env.local`, não devem ser versionados.
+
 ---
 
-## 🔎 11. Organização do código
+## 🔎 11. Orientações para análise do código
+
+Para compreender o funcionamento do sistema, recomenda-se seguir o fluxo entre frontend, backend e banco de dados.
 
 | Diretório ou arquivo | Responsabilidade |
 |---|---|
-| `frontend/src/App.jsx` | Organização principal, navegação e controle de acesso às telas. |
+| `frontend/src/App.jsx` | Organização principal, navegação e controle das telas. |
 | `frontend/src/pages/` | Páginas de cadastro, login, usuários, chaves, movimentações e relatórios. |
 | `frontend/src/components/` | Componentes reutilizáveis da interface. |
 | `frontend/src/styles/` | Estilos específicos das páginas. |
-| `frontend/src/utils/` | Funções auxiliares e validações. |
+| `frontend/src/utils/` | Funções auxiliares e validações do frontend. |
+| `frontend/src/main.jsx` | Ponto de entrada da aplicação React. |
 | `backend/.../config/` | Configurações da aplicação, segurança e inicialização. |
-| `backend/.../controller/` | Endpoints da API REST. |
+| `backend/.../controller/` | Endpoints da API REST e entrada das requisições. |
 | `backend/.../dto/` | Objetos utilizados na transferência de dados. |
 | `backend/.../entity/` | Entidades relacionadas às tabelas do banco. |
 | `backend/.../repository/` | Consultas e persistência dos dados. |
 | `backend/.../service/` | Regras de negócio e operações do sistema. |
+| `backend/src/main/resources/` | Configurações e recursos da aplicação. |
+| `backend/src/test/` | Testes automatizados do backend. |
 | `database/` | Scripts SQL de criação e atualização do banco. |
 
+### Fluxo recomendado para leitura
+
+1. Comece pelo `frontend/src/App.jsx` e pela pasta `frontend/src/pages/` para entender a navegação e as telas.
+2. Identifique como as páginas enviam e recebem informações do backend.
+3. Consulte os arquivos de `controller/` para localizar os endpoints responsáveis pelas operações.
+4. Acompanhe os serviços em `service/` para compreender as validações e regras de negócio.
+5. Consulte `repository/` e `entity/` para verificar como os dados são consultados e persistidos.
+6. Compare as entidades com a estrutura definida em `database/schema.sql`.
+
+Para uma verificação geral do projeto, utilize os comandos de lint, build e testes apresentados na seção de instalação e execução local.
+
 ---
-
-## 🔒 12. Observações de segurança
-
-- O cadastro público é restrito à operação de criação de usuários prevista no sistema.
-- As consultas, atualizações e demais operações administrativas exigem autenticação.
-- As senhas dos operadores são armazenadas utilizando codificação BCrypt.
-
----
-
