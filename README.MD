@@ -1,135 +1,213 @@
 # 📚 Biblioteca Conectada
 
-### Sistema de Identificação de Usuários e Controle de Chaves
+## Sistema de Identificação de Usuários e Controle de Chaves
 
-*Projeto acadêmico — Análise e Desenvolvimento de Sistemas | ULBRA / CEULP.*
+*Projeto acadêmico — Análise e Desenvolvimento de Sistemas | ULBRA.*
 
-Sistema web desenvolvido para auxiliar na identificação dos usuários que frequentam a biblioteca e no controle dos empréstimos e das devoluções das chaves dos armários utilizados para guardar seus pertences.
+A Biblioteca Conectada é um sistema web desenvolvido para auxiliar na identificação dos usuários da biblioteca universitária e no controle dos empréstimos e das devoluções das chaves dos armários utilizados para guardar seus pertences.
 
-## 📋 Funcionalidades
+A aplicação reúne o cadastro de alunos, professores, funcionários e visitantes, a emissão de carteirinhas digitais, o gerenciamento das chaves e o registro das movimentações realizadas pela equipe da biblioteca.
+
+---
+
+## 🌐 1. Acesso ao sistema
+
+A aplicação está publicada na internet e pode ser acessada por meio de um navegador, sem necessidade de instalação no computador do usuário.
+
+| Recurso | Endereço |
+|---|---|
+| 💻 Sistema Biblioteca Conectada | [https://biblioteca-conectada.vercel.app](https://biblioteca-conectada.vercel.app) |
+| 📝 Cadastro público | [https://biblioteca-conectada.vercel.app/cadastro](https://biblioteca-conectada.vercel.app/cadastro) |
+| ⚙️ API do backend | [https://bibliotecaconectada-production.up.railway.app](https://bibliotecaconectada-production.up.railway.app) |
+| 📦 Repositório GitHub | [https://github.com/tiffsant/biblioteca_conectada](https://github.com/tiffsant/biblioteca_conectada) |
+
+### Hospedagem
+
+- **Vercel:** hospedagem do frontend desenvolvido com React e Vite.
+- **Railway:** hospedagem do backend desenvolvido com Java e Spring Boot.
+- **Railway MySQL:** banco de dados utilizado para armazenar os cadastros, as chaves, os operadores e as movimentações.
+
+O endereço da API é destinado à comunicação entre o frontend e o backend. Para utilizar o sistema, acesse o endereço principal da aplicação.
+
+**Cadastro público:** o formulário está previsto para acesso pela rota `/cadastro`, sem necessidade de autenticação de operador. A configuração de redirecionamento das rotas internas da aplicação SPA deve permanecer no arquivo `frontend/vercel.json`. O acesso direto a essa rota deverá ser confirmado após a publicação dessa configuração na Vercel.
+
+---
+
+## 📋 2. Funcionalidades do sistema
 
 | Código | Funcionalidade |
 |---|---|
-| RF01 | Cadastro de alunos, professores, funcionários e visitantes. |
+| RF01 | Cadastro público de alunos, professores, funcionários e visitantes. |
 | RF02 | Emissão de carteirinhas digitais com dados de identificação e código de barras. |
 | RF03 | Identificação de usuários por código de barras. |
-| RF04 | Cadastro e gerenciamento das chaves dos armários. |
-| RF05 | Registro de empréstimos com identificação do usuário e operador responsável. |
-| RF06 | Registro de devoluções e identificação do operador responsável. |
-| RF07 | Controle da situação das chaves. |
+| RF04 | Cadastro, consulta e gerenciamento das chaves dos armários. |
+| RF05 | Registro de empréstimos com identificação do usuário, da chave e do operador responsável. |
+| RF06 | Registro de devoluções com identificação do operador responsável. |
+| RF07 | Controle da situação das chaves: Disponível, Emprestada e Não devolvida. |
 | RF08 | Armazenamento do histórico das movimentações. |
-| RF09 | Autenticação dos operadores. |
-| RF10 | Painel de controle com indicadores. |
+| RF09 | Autenticação dos operadores da biblioteca. |
+| RF10 | Painel de controle com indicadores das chaves e dos empréstimos. |
 | RF11 | Consulta e filtragem do histórico de movimentações. |
 | RF12 | Relatórios de movimentações por período. |
 | RF13 | Consulta e atualização dos usuários cadastrados. |
 | RF14 | Validação para evitar cadastros duplicados por CPF/CGU. |
 
-## 🛠️ Tecnologias utilizadas
+A tabela apresenta as funcionalidades previstas no projeto. A implementação de cada requisito deve ser considerada em conjunto com os testes realizados, pois a existência de uma tela ou de uma rota não significa, por si só, que todos os fluxos estejam validados em produção.
 
-| Tecnologia | Versão |
-|---|---|
-| Java | 17.0.12 |
-| Spring Boot | 4.0.9 |
-| Spring Data JPA | — |
-| Spring Security | — |
-| Hibernate | — |
-| React | 19.3.1 |
-| JavaScript | — |
-| Vite | 8.3.6 |
-| HTML e CSS | — |
-| Lucide React | 1.76.0 |
-| MySQL | 8.0.42 |
-| ZXing | — |
-| Maven Wrapper | 3.3.4 |
-| Git e GitHub | — |
-| Visual Studio Code | — |
-| MySQL Workbench | — |
+---
 
-## 👥 Perfis de acesso
+## 📝 3. Cadastro público
+
+O cadastro público permite que o próprio usuário informe seus dados, sem precisar de uma conta de operador.
+
+O formulário contempla quatro tipos de vínculo:
+
+- Aluno(a);
+- Professor(a);
+- Funcionário(a);
+- Visitante.
+
+Os campos apresentados variam conforme o vínculo selecionado. Para os alunos, o formulário também permite o envio do comprovante de matrícula, quando necessário.
+
+Após o envio e a validação dos dados, o sistema registra o usuário e gera sua carteirinha digital com nome, CPF/CGU, tipo de vínculo e código de barras.
+
+O backend disponibiliza a operação pública de criação de usuários pelo endpoint `POST /api/usuarios`. As consultas, atualizações e demais operações administrativas continuam protegidas por autenticação.
+
+---
+
+## 👥 4. Perfis de acesso e segurança
+
+O sistema separa o cadastro público das funções administrativas.
 
 | Perfil | Permissões |
 |---|---|
-| **Usuário da biblioteca** | Realiza o cadastro público e recebe sua identificação digital. Não acessa as telas administrativas. |
-| **Equipe da Biblioteca** | Realiza o atendimento e as operações de gerenciamento de usuários, chaves, empréstimos, devoluções e consultas. |
-| **Administrador** | Possui acesso às funcionalidades administrativas, incluindo todas as disponibilizadas à equipe da biblioteca. |
+| **Usuário da biblioteca** | Acessa o formulário público, realiza o cadastro e recebe sua carteirinha digital. Não acessa o painel administrativo. |
+| **Operador (`OPERADOR`)** | Acessa as funções operacionais da biblioteca, conforme as permissões definidas no backend. |
+| **Coordenação (`COORDENADOR`)** | Possui acesso às funções administrativas autorizadas, incluindo o gerenciamento de operadores. |
 
-## ⚙️ Regras de negócio principais
+Os perfis utilizados na autenticação do backend são `OPERADOR` e `COORDENADOR`. Não há um perfil denominado `ADMINISTRADOR` no cadastro atual do banco de dados.
 
-- **Identificação:** os usuários são cadastrados conforme seu tipo de vínculo, com identificação por CPF/CGU e código de barras.
-- **Carteirinha digital:** apresenta os dados de identificação, vínculo institucional, logotipo e código de barras.
-- **Empréstimos:** cada operação registra o usuário, a chave, a data, o horário e o operador responsável.
-- **Disponibilidade:** uma chave emprestada não pode ser utilizada em outro empréstimo enquanto houver uma movimentação em aberto.
-- **Devoluções:** registram a data, o horário e o operador responsável, preservando os dados do empréstimo original.
-- **Pendências:** o sistema identifica chaves não devolvidas e mantém seus registros para consulta.
-- **Situação das chaves:** Disponível, Emprestada e Não devolvida.
-- **Rotina automática:** às 21h45, o backend identifica empréstimos sem devolução e atualiza a situação correspondente.
+A autenticação dos operadores utiliza HTTP Basic. O endpoint `GET /api/operadores/me` verifica as credenciais e retorna os dados do operador autenticado.
+
+As rotas administrativas exigem autenticação. O cadastro público de usuários é a exceção prevista para permitir que pessoas sem login realizem seu próprio cadastro.
+
+**As credenciais dos operadores não são disponibilizadas neste README.** Para a avaliação, deverá ser utilizada uma credencial previamente confirmada no ambiente publicado.
+
+---
+
+## ⚙️ 5. Regras de negócio principais
+
+- **Identificação:** cada usuário é cadastrado conforme seu vínculo, utilizando CPF/CGU e código de barras.
+- **Carteirinha digital:** apresenta os dados de identificação, o vínculo institucional, o logotipo e o código de barras.
+- **Empréstimos:** registram o usuário, a chave, a data, o horário e o operador responsável.
+- **Disponibilidade:** uma chave com empréstimo em aberto não pode ser emprestada novamente.
+- **Devoluções:** registram a data, o horário e o operador responsável pelo recebimento, mantendo o histórico do empréstimo original.
+- **Pendências:** o sistema identifica chaves que não tiveram sua devolução registrada.
+- **Situação das chaves:** são utilizadas as situações Disponível, Emprestada e Não devolvida.
+- **Rotina das 21h45:** o projeto prevê uma rotina automática para identificar empréstimos sem devolução e atualizar a situação correspondente. A execução dessa rotina no ambiente de produção ainda precisa ser confirmada.
 - **Fuso horário:** as operações de data e horário utilizam `America/Araguaina`.
-- **Integridade:** o backend realiza validações para evitar inconsistências nos cadastros e nas movimentações.
+- **Integridade dos dados:** o backend realiza validações para evitar inconsistências nos cadastros e nas movimentações.
 
-## 🌐 Acesso ao sistema
+---
 
-A aplicação pode ser acessada pela internet após sua publicação, sem necessidade de instalação.
+## 🛠️ 6. Tecnologias utilizadas
 
-| Recurso | Endereço |
+As versões abaixo correspondem às dependências declaradas nos arquivos de configuração do projeto e às versões identificadas nos ambientes de desenvolvimento e publicação.
+
+| Tecnologia | Versão ou informação |
 |---|---|
-| 💻 Sistema Biblioteca Conectada | [LINK DA PUBLICAÇÃO] |
-| 📝 Cadastro público | [LINK DA PUBLICAÇÃO]/cadastro |
-| ⚙️ API do backend | [LINK DA API] |
-| 📦 Repositório GitHub | [LINK DO REPOSITÓRIO] |
+| Java | 17 (versão configurada no projeto) |
+| Spring Boot | 4.0.9 |
+| Spring Data JPA | Gerenciado pelo Spring Boot |
+| Spring Security | Gerenciado pelo Spring Boot |
+| Spring Validation | Gerenciado pelo Spring Boot |
+| Hibernate | Gerenciado pelo Spring Boot |
+| React | 19.3.1 |
+| React DOM | 19.3.1 |
+| Vite | 8.3.6 |
+| Bootstrap | 5.3.9 |
+| Lucide React | 1.76.0 |
+| MySQL | 8.0.42 no ambiente de exportação; 8.4.13 no ambiente de produção |
+| ZXing | 3.5.4 |
+| SpringDoc OpenAPI | 3.0.3 |
+| Maven Wrapper | 3.3.4 |
+| JavaScript, HTML e CSS | Utilizados no desenvolvimento do frontend |
+| Git e GitHub | Controle de versão e repositório |
+| Visual Studio Code | Ambiente de desenvolvimento |
+| MySQL Workbench | Ferramenta opcional para administração do banco local |
 
-**Hospedagem prevista:**
+O projeto configura o Java 17 como versão de compilação. No ambiente publicado do Railway, os logs de inicialização registraram o uso do Java 21.
 
-- **Vercel:** frontend desenvolvido com React e Vite.
-- **Railway:** backend desenvolvido com Spring Boot e banco de dados MySQL.
+---
 
-*Substitua os campos pelos endereços reais após a publicação.*
+## 🗄️ 7. Arquitetura e banco de dados
 
-## 🔐 Acesso de demonstração
+A aplicação é organizada em três partes:
 
-**Equipe da Biblioteca — Conta de demonstração**
+1. **Frontend:** apresenta as telas, os formulários e os recursos de navegação. Foi desenvolvido com React e Vite.
+2. **Backend:** disponibiliza a API REST, realiza a autenticação, executa as regras de negócio e controla a comunicação com o banco. Foi desenvolvido com Java e Spring Boot.
+3. **Banco de dados:** utiliza MySQL para armazenar as informações do sistema.
 
-| Campo | Credencial |
+O banco possui cinco tabelas principais:
+
+| Tabela | Finalidade |
 |---|---|
-| Usuário | `demo.biblioteca` |
-| Senha | `Biblioteca@2026` |
+| `USUARIO` | Armazena os dados cadastrais, o vínculo, o CPF/CGU e o código de barras dos usuários. |
+| `CHAVE` | Armazena a identificação dos armários e a situação das chaves. |
+| `OPERADOR` | Armazena os dados de acesso e o perfil dos operadores. |
+| `MOVIMENTACAO` | Registra os empréstimos, as devoluções e os responsáveis pelas operações. |
+| `DOCUMENTO_USUARIO` | Armazena as referências aos documentos enviados nos cadastros, quando aplicável, especialmente os comprovantes dos alunos. |
 
-As credenciais estão configuradas para preenchimento na tela de login, permitindo demonstrar o acesso ao sistema.
+A tabela de movimentações mantém o registro original do empréstimo e suas informações de devolução. Dessa forma, é possível consultar o histórico e identificar os responsáveis por cada operação.
 
-**Atenção:** para utilizar a conta na avaliação, confirme que o operador correspondente está cadastrado no banco de dados e que a autenticação funciona pela API `GET /api/operadores/me`.
+### Scripts SQL
 
-## 🚀 Instalação e execução local
+O arquivo `database/schema.sql` contém a estrutura das tabelas utilizadas pelo sistema.
 
-### Pré-requisitos
+**Importante:** esse script contém comandos `DROP TABLE IF EXISTS`. Portanto, deve ser executado somente em um banco de dados vazio ou descartável. Não execute novamente esse arquivo no banco de produção, pois ele pode apagar tabelas e registros existentes.
 
-- Git.
-- Node.js e npm compatíveis com a versão do Vite utilizada.
+O arquivo `database/ALTERAR_TABELA_MOVIMENTACAO_ATRASO.sql` é complementar e destinado à atualização de estruturas antigas, quando necessário. Não deve ser executado indiscriminadamente em bancos que já possuem a estrutura atualizada.
+
+---
+
+## 🚀 8. Instalação e execução local
+
+### 8.1. Pré-requisitos
+
+- Git instalado.
+- Node.js e npm em versões compatíveis com o Vite utilizado.
 - JDK 17.
-- MySQL 8.
+- MySQL instalado e em execução.
 - MySQL Workbench (opcional).
 - Navegador atualizado.
 
-O projeto já inclui o **Maven Wrapper**, portanto não é necessário instalar o Maven separadamente.
+O backend possui Maven Wrapper, portanto não é necessário instalar o Maven separadamente.
 
-### 1. Clonar o projeto
+### 8.2. Clonar o repositório
+
+Abra um terminal e execute:
 
 ```bash
-git clone [LINK DO REPOSITÓRIO]
-cd "Biblioteca Conectada"
+git clone https://github.com/tiffsant/biblioteca_conectada.git
+cd biblioteca_conectada
 ```
 
-Substitua o endereço pelo link do repositório e ajuste a pasta conforme o nome utilizado no GitHub.
+### 8.3. Preparar o banco de dados
 
-### 2. Preparar o banco de dados
+1. Inicie o MySQL local.
+2. Crie um banco de dados chamado `biblioteca_conectada`.
+3. Execute o arquivo `database/schema.sql` em um banco vazio.
+4. Caso esteja utilizando uma estrutura antiga, confira se existe necessidade de executar o script complementar de atualização.
 
-1. Inicie o MySQL.
-2. Crie o banco `biblioteca_conectada`.
-3. Execute o script `database/schema.sql`.
-4. Execute os scripts complementares de atualização quando necessários.
+Não importe o script de criação sobre um banco que já contenha dados que devam ser preservados.
 
-### 3. Configurar o backend
+### 8.4. Configurar o backend
 
-Crie o arquivo local `backend/src/main/resources/application-local.properties` e configure a conexão com seu MySQL:
+Crie o arquivo local:
+
+`backend/src/main/resources/application-local.properties`
+
+Configure a conexão com o MySQL local:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/biblioteca_conectada
@@ -137,9 +215,11 @@ spring.datasource.username=SEU_USUARIO
 spring.datasource.password=SUA_SENHA
 ```
 
-Utilize as credenciais do seu banco local. Esse arquivo não deve ser publicado no GitHub.
+Substitua os valores pelas credenciais do MySQL instalado no computador.
 
-### 4. Iniciar o backend
+Esse arquivo contém informações locais e não deve ser enviado ao GitHub.
+
+### 8.5. Iniciar o backend
 
 Abra um terminal na pasta `backend`.
 
@@ -155,68 +235,96 @@ Abra um terminal na pasta `backend`.
 ./mvnw spring-boot:run
 ```
 
-O backend será iniciado localmente em:
+O backend será iniciado localmente no endereço:
 
 `http://localhost:8080`
 
-### 5. Iniciar o frontend
+### 8.6. Configurar e iniciar o frontend
 
-Em outro terminal, abra a pasta `frontend`:
+Abra outro terminal na pasta `frontend`.
+
+Instale as dependências:
 
 ```bash
 npm install
 ```
 
-Crie o arquivo local `frontend/.env.local`:
+Crie o arquivo local `frontend/.env.local` com o endereço do backend:
 
 ```env
 VITE_API_URL=http://localhost:8080
 ```
 
-Inicie a aplicação:
+Inicie o frontend:
 
 ```bash
 npm run dev
 ```
 
-O Vite apresentará o endereço para acessar o sistema, geralmente:
+O Vite apresentará no terminal o endereço local da aplicação, geralmente:
 
 `http://localhost:5173`
 
-**Importante:** mantenha os terminais do backend e do frontend em execução durante a utilização do sistema.
+Mantenha os terminais do backend e do frontend em execução durante a utilização local.
 
-### Comandos adicionais
+### 8.7. Comandos de verificação
 
-**Gerar a versão de produção:**
+Para gerar a versão de produção do frontend:
 
 ```bash
 npm run build
 ```
 
-**Executar a verificação de código:**
+Para executar os testes do backend no Windows:
 
-```bash
-npm run lint
+```powershell
+.\mvnw.cmd clean test
 ```
 
-## 🗄️ Banco de dados
+---
 
-O sistema utiliza MySQL, com o banco `biblioteca_conectada`.
+## ☁️ 9. Configuração do ambiente publicado
 
-**Principais entidades:**
+A publicação utiliza a separação entre frontend e backend.
 
-- **USUARIO:** dados cadastrais e identificação dos usuários.
-- **CHAVE:** identificação dos armários e situação das chaves.
-- **OPERADOR:** identificação e dados dos responsáveis pelas operações.
-- **MOVIMENTACAO:** registros de empréstimos, devoluções e operadores responsáveis.
-- **DOCUMENTO_USUARIO:** documentos associados aos cadastros dos alunos apenas.
+### Frontend — Vercel
 
-Os scripts SQL de criação e atualização estão organizados na pasta `database`.
+- **Repositório:** `tiffsant/biblioteca_conectada`
+- **Branch:** `master`
+- **Diretório raiz:** `frontend`
+- **Comando de build:** `npm run build`
+- **Diretório de saída:** `dist`
+- **Variável de ambiente:** `VITE_API_URL`, apontando para o endereço público do backend.
 
-## 📁 Estrutura do projeto
+A configuração de redirecionamento das rotas da aplicação SPA deve permanecer no arquivo `frontend/vercel.json`, para permitir o acesso direto a endereços como `/cadastro`.
+
+### Backend e banco de dados — Railway
+
+- **Diretório raiz do serviço backend:** `backend`
+- **Perfil Spring ativo:** `prod`
+- **Banco de dados:** MySQL do próprio projeto Railway.
+- **Variáveis de ambiente utilizadas na conexão:** `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`.
+- **Comunicação com o frontend:** `CORS_ALLOWED_ORIGINS`.
+- **Diretório de documentos:** `DOCUMENTOS_DIR`.
+
+O backend está configurado para utilizar o diretório `/app/uploads/documentos` para os documentos enviados pelo cadastro. Um volume persistente de 500 MB foi anexado ao serviço, e a variável `DOCUMENTOS_DIR` foi configurada com esse caminho.
+
+As senhas e demais valores privados de configuração são mantidos nas variáveis do ambiente de hospedagem e não devem ser publicados no repositório.
+
+### Dados disponíveis no ambiente de produção
+
+Na implantação inicial, foram criadas as cinco tabelas do banco e preservados os quatro registros de operadores existentes.
+
+Não foram importados cadastros de usuários, chaves ou movimentações de demonstração.
+
+Para testar o fluxo completo, é necessário realizar um cadastro pelo formulário público e cadastrar as chaves pela área autenticada antes de registrar empréstimos e devoluções.
+
+---
+
+## 📁 10. Estrutura do projeto
 
 ```text
-Biblioteca Conectada/
+biblioteca_conectada/
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -229,7 +337,8 @@ Biblioteca Conectada/
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── index.html
-│   └── package.json
+│   ├── package.json
+│   └── vercel.json
 │
 ├── backend/
 │   ├── src/
@@ -255,34 +364,32 @@ Biblioteca Conectada/
 └── README.md
 ```
 
-## 🔎 Organização do código
+---
 
-| Diretório / Arquivo | Responsabilidade |
+## 🔎 11. Organização do código
+
+| Diretório ou arquivo | Responsabilidade |
 |---|---|
-| `frontend/src/App.jsx` | Organização principal e navegação das telas. |
-| `frontend/src/pages/` | Páginas e funcionalidades do sistema. |
+| `frontend/src/App.jsx` | Organização principal, navegação e controle de acesso às telas. |
+| `frontend/src/pages/` | Páginas de cadastro, login, usuários, chaves, movimentações e relatórios. |
 | `frontend/src/components/` | Componentes reutilizáveis da interface. |
-| `frontend/src/styles/` | Estilos visuais. |
+| `frontend/src/styles/` | Estilos específicos das páginas. |
 | `frontend/src/utils/` | Funções auxiliares e validações. |
-| `backend/.../config/` | Configurações da aplicação e segurança. |
+| `backend/.../config/` | Configurações da aplicação, segurança e inicialização. |
 | `backend/.../controller/` | Endpoints da API REST. |
-| `backend/.../dto/` | Objetos de transferência de dados. |
-| `backend/.../entity/` | Entidades do banco de dados. |
+| `backend/.../dto/` | Objetos utilizados na transferência de dados. |
+| `backend/.../entity/` | Entidades relacionadas às tabelas do banco. |
 | `backend/.../repository/` | Consultas e persistência dos dados. |
 | `backend/.../service/` | Regras de negócio e operações do sistema. |
-| `database/` | Scripts SQL do banco de dados. |
-
-## 🔒 Observações de segurança
-
-- O cadastro público é acessado pela rota `/cadastro`, sem necessidade de login de operador.
-- As demais funcionalidades exigem autenticação.
-- A API utiliza autenticação HTTP Basic no fluxo de login.
-- As operações dependem da disponibilidade do backend e do banco de dados.
+| `database/` | Scripts SQL de criação e atualização do banco. |
 
 ---
 
-**📚 Biblioteca Conectada**
+## 🔒 12. Observações de segurança
 
-*Projeto Tecnológico em Desenvolvimento de Sistemas*
+- O cadastro público é restrito à operação de criação de usuários prevista no sistema.
+- As consultas, atualizações e demais operações administrativas exigem autenticação.
+- As senhas dos operadores são armazenadas utilizando codificação BCrypt.
 
-ULBRA / CEULP — Análise e Desenvolvimento de Sistemas.
+---
+
