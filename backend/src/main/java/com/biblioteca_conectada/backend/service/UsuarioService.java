@@ -41,13 +41,16 @@ public class UsuarioService {
         validarDadosObrigatorios(usuario);
         validarEmailPorVinculo(usuario);
 
-        String cpfCgu = usuario.getCpf_cgu().trim();
+        String documento = normalizarEValidarDocumento(
+                usuario.getCpf_cgu(),
+                usuario.getTipo_vinculo()
+        );
 
-        verificarDocumentoDuplicado(cpfCgu, null);
+        verificarDocumentoDuplicado(documento, null);
 
         usuario.setId_usuario(null);
         usuario.setNome(usuario.getNome().trim());
-        usuario.setCpf_cgu(cpfCgu);
+        usuario.setCpf_cgu(documento);
         usuario.setTipo_vinculo(
                 usuario.getTipo_vinculo().trim()
         );
@@ -89,12 +92,15 @@ public class UsuarioService {
         validarDadosObrigatorios(dados);
         validarEmailPorVinculo(dados);
 
-        String cpfCgu = dados.getCpf_cgu().trim();
+        String documento = normalizarEValidarDocumento(
+                dados.getCpf_cgu(),
+                dados.getTipo_vinculo()
+        );
 
-        verificarDocumentoDuplicado(cpfCgu, id);
+        verificarDocumentoDuplicado(documento, id);
 
         usuario.setNome(dados.getNome().trim());
-        usuario.setCpf_cgu(cpfCgu);
+        usuario.setCpf_cgu(documento);
 
         usuario.setTipo_vinculo(
                 dados.getTipo_vinculo().trim()
@@ -145,7 +151,7 @@ public class UsuarioService {
                 || usuario.getCpf_cgu().isBlank()) {
 
             throw new IllegalArgumentException(
-                    "CPF/CGU deve ser informado."
+                    "O documento deve ser informado."
             );
         }
 
@@ -156,6 +162,109 @@ public class UsuarioService {
                     "O tipo de vínculo deve ser informado."
             );
         }
+    }
+
+    // Normaliza e valida o documento conforme o tipo de vínculo.
+    private String normalizarEValidarDocumento(
+            String documento,
+            String tipoVinculo) {
+
+        if (documento == null || documento.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O documento deve ser informado."
+            );
+        }
+
+        String tipo = tipoVinculo.trim().toUpperCase(Locale.ROOT);
+
+        if (!documento.matches("[0-9./\\s-]+")) {
+            throw new IllegalArgumentException(
+                    "Informe o documento utilizando números e pontuação."
+            );
+        }
+
+        // A comparação e o armazenamento utilizam somente os números.
+        String numeros = documento.replaceAll("\\D", "");
+
+        if ("VISITANTE".equals(tipo)) {
+
+            if (numeros.length() != 11 || !validarCpf(numeros)) {
+                throw new IllegalArgumentException(
+                        "CPF inválido. Informe um CPF válido com 11 dígitos."
+                );
+            }
+
+        } else if ("ALUNO".equals(tipo)
+                || "PROFESSOR".equals(tipo)
+                || "FUNCIONARIO".equals(tipo)) {
+
+            if (numeros.length() == 11) {
+
+                if (!validarCpf(numeros)) {
+                    throw new IllegalArgumentException(
+                            "CPF inválido. Confira os 11 dígitos informados."
+                    );
+                }
+
+            } else if (numeros.length() != 9) {
+
+                throw new IllegalArgumentException(
+                        "Informe um CPF válido com 11 dígitos ou um CGU com 9 dígitos."
+                );
+            }
+
+        } else {
+            throw new IllegalArgumentException(
+                    "Tipo de vínculo inválido."
+            );
+        }
+
+        return numeros;
+    }
+
+    // Confere os dois dígitos verificadores do CPF.
+    private boolean validarCpf(String cpf) {
+
+        if (cpf == null || cpf.length() != 11) {
+            return false;
+        }
+
+        // Rejeita CPFs formados pelo mesmo número repetido.
+        if (cpf.chars().distinct().count() == 1) {
+            return false;
+        }
+
+        int soma = 0;
+
+        for (int i = 0; i < 9; i++) {
+            soma += Character.getNumericValue(cpf.charAt(i))
+                    * (10 - i);
+        }
+
+        int primeiroDigito = 11 - (soma % 11);
+
+        if (primeiroDigito >= 10) {
+            primeiroDigito = 0;
+        }
+
+        if (primeiroDigito != Character.getNumericValue(cpf.charAt(9))) {
+            return false;
+        }
+
+        soma = 0;
+
+        for (int i = 0; i < 10; i++) {
+            soma += Character.getNumericValue(cpf.charAt(i))
+                    * (11 - i);
+        }
+
+        int segundoDigito = 11 - (soma % 11);
+
+        if (segundoDigito >= 10) {
+            segundoDigito = 0;
+        }
+
+        return segundoDigito == Character.getNumericValue(cpf.charAt(10));
     }
 
     // Validação centralizada para cadastro e atualização.
@@ -235,7 +344,6 @@ public class UsuarioService {
 
         // Visitantes podem utilizar qualquer domínio,
         // desde que o endereço tenha formato válido.
-
         if ("VISITANTE".equals(tipo)) {
             usuario.setEmail_contato(email);
         } else {
@@ -244,11 +352,11 @@ public class UsuarioService {
     }
 
     private void verificarDocumentoDuplicado(
-            String cpfCgu,
+            String documento,
             Long idAtual) {
 
         if (usuarioRepository.existePorCpfCgu(
-                cpfCgu,
+                documento,
                 idAtual
         )) {
 

@@ -260,8 +260,35 @@ function Usuarios({ autorizacao }) {
     )
   }
 
-  function formatarDocumento(vinculo) {
-    return String(vinculo).toUpperCase() === 'VISITANTE' ? 'CPF' : 'CGU'
+  function rotuloCampoDocumento(vinculo) {
+    return String(vinculo).toUpperCase() === 'VISITANTE'
+      ? 'CPF'
+      : 'CPF ou CGU'
+  }
+
+  function identificarDocumento(vinculo, documento) {
+    if (String(vinculo).toUpperCase() === 'VISITANTE') {
+      return 'CPF'
+    }
+
+    const quantidadeDigitos =
+      String(documento || '').replace(/\D/g, '').length
+
+    if (quantidadeDigitos === 11) {
+      return 'CPF'
+    }
+
+    if (quantidadeDigitos === 9) {
+      return 'CGU'
+    }
+
+    return 'Documento'
+  }
+
+  function placeholderDocumento(vinculo) {
+    return String(vinculo).toUpperCase() === 'VISITANTE'
+      ? 'Digite seu CPF'
+      : 'Digite seu CPF ou CGU'
   }
 
   const termo = normalizarTexto(busca)
@@ -341,19 +368,28 @@ function Usuarios({ autorizacao }) {
     const { name, value, type, checked } = evento.target
 
     if (name === 'tipo_vinculo') {
-      setFormulario(anterior => ({
-        ...anterior,
-        tipo_vinculo: value,
-        curso: value === 'ALUNO' ? anterior.curso : '',
-        email_institucional:
-          value === 'VISITANTE' ? '' : anterior.email_institucional,
-        email_contato:
-          value === 'VISITANTE' ? anterior.email_contato : '',
-        comprovante_matricula_conferido:
-          value === 'ALUNO'
-            ? anterior.comprovante_matricula_conferido
-            : false
-      }))
+      setFormulario(anterior => {
+        const quantidadeDigitos =
+          String(anterior.cpf_cgu || '').replace(/\D/g, '').length
+
+        const limparDocumento =
+          value === 'VISITANTE' && quantidadeDigitos !== 11
+
+        return {
+          ...anterior,
+          tipo_vinculo: value,
+          cpf_cgu: limparDocumento ? '' : anterior.cpf_cgu,
+          curso: value === 'ALUNO' ? anterior.curso : '',
+          email_institucional:
+            value === 'VISITANTE' ? '' : anterior.email_institucional,
+          email_contato:
+            value === 'VISITANTE' ? anterior.email_contato : '',
+          comprovante_matricula_conferido:
+            value === 'ALUNO'
+              ? anterior.comprovante_matricula_conferido
+              : false
+        }
+      })
 
       return
     }
@@ -709,7 +745,7 @@ function Usuarios({ autorizacao }) {
                 <tr>
                   <th>ID</th>
                   <th>Nome completo</th>
-                  <th>CPF/CGU</th>
+                  <th>Documento</th>
                   <th>Tipo de vínculo</th>
                   <th>Curso</th>
                   <th>Código de barras</th>
@@ -745,7 +781,9 @@ function Usuarios({ autorizacao }) {
                     </td>
 
                     <td className="usuarios-documento">
-                      {usuario.cpf_cgu || 'Não informado'}
+                      {usuario.cpf_cgu
+                        ? `${identificarDocumento(usuario.tipo_vinculo, usuario.cpf_cgu)}: ${usuario.cpf_cgu}`
+                        : 'Não informado'}
                     </td>
 
                     <td>
@@ -840,14 +878,17 @@ function Usuarios({ autorizacao }) {
             </div>
 
             <div className="usuarios-campo">
-              <label htmlFor="usuario-cpf">
-                {formatarDocumento(formulario.tipo_vinculo)}
+              <label htmlFor="usuario-documento">
+                {rotuloCampoDocumento(formulario.tipo_vinculo)}
               </label>
               <input
-                id="usuario-cpf"
+                id="usuario-documento"
                 name="cpf_cgu"
                 value={formulario.cpf_cgu}
                 onChange={alterarCampo}
+                placeholder={placeholderDocumento(formulario.tipo_vinculo)}
+                maxLength={20}
+                inputMode="numeric"
                 required
               />
             </div>

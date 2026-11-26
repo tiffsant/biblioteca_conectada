@@ -50,6 +50,7 @@
   max-width: 1150px;
   margin: 0 auto;
   padding: 22px 36px 30px;
+  box-sizing: border-box;
 }
 
 .cadastro-introducao {
@@ -76,9 +77,18 @@
   line-height: 1.6;
 }
 
+/* Mantém as seções do formulário na ordem vertical original. */
+.formulario-cadastro {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .secao-formulario {
+  min-width: 0;
   padding: 17px 5px 19px;
   border-bottom: 3px solid var(--cor-creme);
+  box-sizing: border-box;
 }
 
 .secao-formulario h3,
@@ -105,6 +115,7 @@
 }
 
 .seletor-vinculo {
+  width: 100%;
   padding: 0;
   margin: 0;
   border: 0;
@@ -122,12 +133,17 @@
   border: 0;
 }
 
+/* Centraliza as quatro opções horizontalmente na seção. */
 .opcoes-vinculo {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
+  width: 100%;
+  max-width: 560px;
   gap: 12px;
   padding-top: 10px;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .opcao-vinculo {
@@ -136,6 +152,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
+  min-width: 0;
   min-height: 105px;
   padding: 10px 8px;
 
@@ -200,7 +217,7 @@
 
 .grade-dados {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -250,6 +267,7 @@
   color: var(--cor-texto);
   font-family: var(--fonte-texto);
   font-size: 17px;
+  box-sizing: border-box;
 }
 
 .campo-grupo input::placeholder {

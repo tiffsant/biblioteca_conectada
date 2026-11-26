@@ -8,19 +8,25 @@ import org.springframework.data.repository.query.Param;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    @Query("""
-        SELECT CASE WHEN COUNT(u) > 0 THEN true ELSE false END
-        FROM Usuario u
-        WHERE LOWER(TRIM(u.cpf_cgu)) = LOWER(TRIM(:cpf))
-    """)
+    @Query(
+        value = """
+            SELECT CASE WHEN COUNT(*) > 0 THEN TRUE ELSE FALSE END
+            FROM usuario
+            WHERE REGEXP_REPLACE(cpf_cgu, '[^0-9]', '') = :cpf
+            """,
+        nativeQuery = true
+    )
     boolean existePorCpfCgu(@Param("cpf") String cpf);
 
-    @Query("""
-        SELECT CASE WHEN COUNT(u) > 0 THEN true ELSE false END
-        FROM Usuario u
-        WHERE LOWER(TRIM(u.cpf_cgu)) = LOWER(TRIM(:cpf))
-        AND (:idAtual IS NULL OR u.id_usuario <> :idAtual)
-    """)
+    @Query(
+        value = """
+            SELECT CASE WHEN COUNT(*) > 0 THEN TRUE ELSE FALSE END
+            FROM usuario
+            WHERE REGEXP_REPLACE(cpf_cgu, '[^0-9]', '') = :cpf
+            AND (:idAtual IS NULL OR id_usuario <> :idAtual)
+            """,
+        nativeQuery = true
+    )
     boolean existePorCpfCgu(
             @Param("cpf") String cpf,
             @Param("idAtual") Long idAtual
@@ -34,7 +40,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existePorCodBarras(@Param("codigo") String codigo);
 
     @Query(
-        value = "SELECT MAX(cod_barras) FROM USUARIO " +
+        value = "SELECT MAX(cod_barras) FROM usuario " +
                 "WHERE cod_barras REGEXP '^[0-9]+$'",
         nativeQuery = true
     )

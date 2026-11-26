@@ -79,6 +79,12 @@ function CadastroUsuario() {
     ? 'E-mail pessoal'
     : 'E-mail institucional'
 
+  const rotuloDocumento = visitante ? 'CPF' : 'CPF ou CGU'
+
+  const exemploDocumento = visitante
+    ? 'Digite seu CPF'
+    : 'Digite seu CPF ou CGU'
+
   const orientacaoEmail = aluno
     ? 'Utilize seu e-mail institucional com domínio @rede.ulbra.br.'
     : formulario.tipo_vinculo === 'PROFESSOR' ||
@@ -103,13 +109,22 @@ function CadastroUsuario() {
   }
 
   function alterarVinculo(valor) {
-    setFormulario(anterior => ({
-      ...anterior,
-      tipo_vinculo: valor,
-      email_institucional: '',
-      email_contato: '',
-      curso: ''
-    }))
+    setFormulario(anterior => {
+      const quantidadeDigitos =
+        String(anterior.cpf_cgu || '').replace(/\D/g, '').length
+
+      const limparDocumento =
+        valor === 'VISITANTE' && quantidadeDigitos !== 11
+
+      return {
+        ...anterior,
+        tipo_vinculo: valor,
+        cpf_cgu: limparDocumento ? '' : anterior.cpf_cgu,
+        email_institucional: '',
+        email_contato: '',
+        curso: ''
+      }
+    })
 
     setComprovante(null)
     setErro('')
@@ -288,7 +303,9 @@ function CadastroUsuario() {
           </header>
 
           <form
-            className="formulario-cadastro"
+            className={`formulario-cadastro ${
+              formulario.tipo_vinculo ? 'com-vinculo-selecionado' : ''
+            }`}
             onSubmit={enviarCadastro}
           >
             {/* 1 - Tipo de vínculo */}
@@ -370,17 +387,18 @@ function CadastroUsuario() {
 
                     <div className="campo-grupo">
                       <label htmlFor="cpf_cgu">
-                        CPF ou CGU <span>*</span>
+                        {rotuloDocumento} <span>*</span>
                       </label>
 
                       <input
                         id="cpf_cgu"
                         name="cpf_cgu"
                         type="text"
+                        inputMode="numeric"
                         value={formulario.cpf_cgu}
                         onChange={alterarCampo}
                         maxLength={20}
-                        placeholder="Digite seu CPF ou CGU"
+                        placeholder={exemploDocumento}
                         required
                       />
                     </div>

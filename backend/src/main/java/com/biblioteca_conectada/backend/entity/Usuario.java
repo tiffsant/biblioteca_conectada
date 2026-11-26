@@ -7,17 +7,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 
-
-@Entity 
-@Table(name = "USUARIO")
+@Entity
+@Table(name = "usuario")
 public class Usuario {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id_usuario;
 
-    @Column(name = "nome", nullable = false, length = 120) 
-    private String nome; 
+    @Column(name = "nome", nullable = false, length = 120)
+    private String nome;
 
     @Column(name = "cpf_cgu", nullable = false, unique = true, length = 20)
     private String cpf_cgu;
@@ -43,6 +42,7 @@ public class Usuario {
     public Long getId_usuario() {
         return id_usuario;
     }
+
     public void setId_usuario(Long id_usuario) {
         this.id_usuario = id_usuario;
     }
@@ -50,6 +50,7 @@ public class Usuario {
     public String getNome() {
         return nome;
     }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -57,6 +58,7 @@ public class Usuario {
     public String getCpf_cgu() {
         return cpf_cgu;
     }
+
     public void setCpf_cgu(String cpf_cgu) {
         this.cpf_cgu = cpf_cgu;
     }
@@ -64,6 +66,7 @@ public class Usuario {
     public String getTipo_vinculo() {
         return tipo_vinculo;
     }
+
     public void setTipo_vinculo(String tipo_vinculo) {
         this.tipo_vinculo = tipo_vinculo;
     }
@@ -71,6 +74,7 @@ public class Usuario {
     public String getCod_barras() {
         return cod_barras;
     }
+
     public void setCod_barras(String cod_barras) {
         this.cod_barras = cod_barras;
     }
@@ -78,6 +82,7 @@ public class Usuario {
     public String getEmail_institucional() {
         return email_institucional;
     }
+
     public void setEmail_institucional(String email_institucional) {
         this.email_institucional = email_institucional;
     }
@@ -85,6 +90,7 @@ public class Usuario {
     public String getEmail_contato() {
         return email_contato;
     }
+
     public void setEmail_contato(String email_contato) {
         this.email_contato = email_contato;
     }
@@ -92,6 +98,7 @@ public class Usuario {
     public String getCurso() {
         return curso;
     }
+
     public void setCurso(String curso) {
         this.curso = curso;
     }
@@ -99,6 +106,7 @@ public class Usuario {
     public Boolean getComprovante_matricula_conferido() {
         return comprovante_matricula_conferido;
     }
+
     public void setComprovante_matricula_conferido(Boolean comprovante_matricula_conferido) {
         this.comprovante_matricula_conferido = comprovante_matricula_conferido;
     }
