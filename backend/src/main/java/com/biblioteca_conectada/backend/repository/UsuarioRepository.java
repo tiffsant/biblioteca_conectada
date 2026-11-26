@@ -10,24 +10,24 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     @Query(
         value = """
-            SELECT CASE WHEN COUNT(*) > 0 THEN TRUE ELSE FALSE END
+            SELECT COUNT(*)
             FROM usuario
             WHERE REGEXP_REPLACE(cpf_cgu, '[^0-9]', '') = :cpf
             """,
         nativeQuery = true
     )
-    boolean existePorCpfCgu(@Param("cpf") String cpf);
+    long contarPorCpfCGu(@Param("cpf") String cpf);
 
     @Query(
         value = """
-            SELECT CASE WHEN COUNT(*) > 0 THEN TRUE ELSE FALSE END
+            SELECT COUNT(*)
             FROM usuario
             WHERE REGEXP_REPLACE(cpf_cgu, '[^0-9]', '') = :cpf
-            AND (:idAtual IS NULL OR id_usuario <> :idAtual)
+            AND id_usuario <> :idAtual
             """,
         nativeQuery = true
     )
-    boolean existePorCpfCgu(
+    long contarPorCpfCGu(
             @Param("cpf") String cpf,
             @Param("idAtual") Long idAtual
     );

@@ -183,7 +183,6 @@ public class UsuarioService {
             );
         }
 
-        // A comparação e o armazenamento utilizam somente os números.
         String numeros = documento.replaceAll("\\D", "");
 
         if ("VISITANTE".equals(tipo)) {
@@ -229,7 +228,6 @@ public class UsuarioService {
             return false;
         }
 
-        // Rejeita CPFs formados pelo mesmo número repetido.
         if (cpf.chars().distinct().count() == 1) {
             return false;
         }
@@ -355,11 +353,18 @@ public class UsuarioService {
             String documento,
             Long idAtual) {
 
-        if (usuarioRepository.existePorCpfCgu(
-                documento,
-                idAtual
-        )) {
+        long quantidade;
 
+        if (idAtual == null) {
+            quantidade = usuarioRepository.contarPorCpfCGu(documento);
+        } else {
+            quantidade = usuarioRepository.contarPorCpfCGu(
+                    documento,
+                    idAtual
+            );
+        }
+
+        if (quantidade > 0) {
             throw new IllegalArgumentException(
                     "CPF/CGU já cadastrado."
             );
